@@ -17,7 +17,7 @@ function App() {
   const heroRef = useRef(null)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setLoaded(true), 850)
+    const timer = window.setTimeout(() => setLoaded(true), 1900)
     return () => window.clearTimeout(timer)
   }, [])
 
@@ -31,7 +31,7 @@ function App() {
 
   return (
     <main className={loaded ? 'page is-loaded' : 'page'}>
-      <div className="ink-splash" aria-hidden="true"><span>ST</span></div>
+      <div className="ink-splash" aria-hidden="true"><p className="splash-roles">WEB DEVELOPER <b>/</b> CRITICAL THINKING <b>/</b> ENTHUSIAST</p><div className="splash-name"><span>SUJAL</span><span>TULADHAR</span></div><span className="splash-dot" /></div>
       <nav className="nav shell" aria-label="Main navigation">
         <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="nav-links" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? 'Close' : 'Menu'}</button>
         <div id="nav-links" className={`nav-links ${menuOpen ? 'is-open' : ''}`}><a className="nav-home" href="#top" onClick={closeMenu}><span />Home</a><a href="#about" onClick={closeMenu}>About me</a><a className="center-mark" href="#top" onClick={closeMenu}>SUJAL</a><a href="#focus" onClick={closeMenu}>Focus</a><a href="#contact" onClick={closeMenu}>Projects</a><a className="nav-cta" href="mailto:sujal@example.com">Contact <Arrow /></a></div>
@@ -41,7 +41,7 @@ function App() {
         <div className="spotlight" aria-hidden="true" />
         <div className="giant-name" aria-label="Sujal Tuladhar"><span className="giant-first">SUJAL</span><span className="giant-last">TULADHAR</span></div>
         <div className="reference-intro"><p className="roles">AUTHOR <b>/</b> THINKER <b>/</b> RESEARCHER</p><h1>Stories and ideas<br />for a more <em>thoughtful</em><br />tomorrow.</h1><span className="red-rule" /><p className="intro-copy">I write about human behavior, modern work, and the ideas that shape a better, more intentional life.</p><div className="social-links"><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><b>/</b><a href="https://twitter.com" target="_blank" rel="noreferrer">Twitter</a><b>/</b><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></div></div>
-        <div className="portrait-layer" style={{ '--parallax-x': `${(pointer.x - 50) / 20}px`, '--parallax-y': `${(pointer.y - 50) / 20}px` }}><img src="/profile.png" alt="Sujal Tuladhar wearing a winter coat" /></div>
+        <div className="portrait-layer"><img src="/profile.png" alt="Sujal Tuladhar wearing a winter coat" /></div>
         <div className="book-slot"><button className={`book-card ${cardOpen ? 'is-open' : ''}`} type="button" onClick={() => setCardOpen((open) => !open)} aria-expanded={cardOpen}><span className="book-cover"><strong>BUILD<br />WITH<br />CONFIDENCE</strong><small>SUJAL TULADHAR</small></span><span className="book-page"><small>WORK / FOCUS / CRAFT</small><strong>Web interfaces<br />that feel <em>clear.</em></strong></span></button><div className="book-meta"><b>{cardOpen ? 'Open folio' : 'Selected work'}</b><span>Web / Focus / Craft <i>&#8599;</i></span></div></div>
         <div className="letter-card"><div className="letter-head">A LETTER TO TOMORROW <span>SEAL &amp;<br />SEND</span></div><p>Dear tomorrow,</p><p>I will take the long walk<br />and listen more<span className="cursor-block" /></p></div>
         {/* <div className="hero-index">01 <span>/ 03</span></div> */}
