@@ -87,6 +87,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const [themeAnimating, setThemeAnimating] = useState(false);
   const [heroHovered, setHeroHovered] = useState(false);
   const [pointer, setPointer] = useState({
     x: 50,
@@ -96,6 +97,8 @@ function App() {
     cursorVisible: false,
   });
   const heroRef = useRef(null);
+  const themeButtonRef = useRef(null);
+  const themeAnimationTimer = useRef(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoaded(true), 1900);
@@ -137,6 +140,39 @@ function App() {
   }
 
   const closeMenu = () => setMenuOpen(false);
+
+  function toggleTheme() {
+    const button = themeButtonRef.current;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!button || prefersReducedMotion) {
+      setDarkMode((enabled) => !enabled);
+      return;
+    }
+
+    const rect = button.getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(originX, window.innerWidth - originX),
+      Math.max(originY, window.innerHeight - originY),
+    );
+
+    document.documentElement.style.setProperty("--theme-origin-x", `${originX}px`);
+    document.documentElement.style.setProperty("--theme-origin-y", `${originY}px`);
+    document.documentElement.style.setProperty("--theme-reveal-radius", `${radius}px`);
+    setThemeAnimating(true);
+
+    if (themeAnimationTimer.current) window.clearTimeout(themeAnimationTimer.current);
+    themeAnimationTimer.current = window.setTimeout(() => setThemeAnimating(false), 940);
+
+    const updateTheme = () => setDarkMode((enabled) => !enabled);
+    if (document.startViewTransition) {
+      document.startViewTransition(updateTheme);
+    } else {
+      updateTheme();
+    }
+  }
 
   return (
     <main
@@ -194,9 +230,10 @@ function App() {
             Projects
           </a>
           <button
-            className="theme-toggle"
+            ref={themeButtonRef}
+            className={`theme-toggle ${themeAnimating ? "is-transitioning" : ""}`}
             type="button"
-            onClick={() => setDarkMode((enabled) => !enabled)}
+            onClick={toggleTheme}
             aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
             title={`Switch to ${darkMode ? "light" : "dark"} theme`}
           >
