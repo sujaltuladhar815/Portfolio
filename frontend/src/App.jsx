@@ -31,12 +31,41 @@ function App() {
   const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
-  const [pointer, setPointer] = useState({ x: 50, y: 50 });
+  const [heroHovered, setHeroHovered] = useState(false);
+  const [pointer, setPointer] = useState({
+    x: 50,
+    y: 50,
+    cursorX: 0,
+    cursorY: 0,
+    cursorVisible: false,
+  });
   const heroRef = useRef(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoaded(true), 1900);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const handleGlobalPointerMove = (event) => {
+      setPointer((current) => ({
+        ...current,
+        cursorX: event.clientX,
+        cursorY: event.clientY,
+        cursorVisible: true,
+      }));
+    };
+
+    const handleGlobalPointerLeave = () => {
+      setPointer((current) => ({ ...current, cursorVisible: false }));
+    };
+
+    window.addEventListener("pointermove", handleGlobalPointerMove);
+    window.addEventListener("pointerleave", handleGlobalPointerLeave);
+    return () => {
+      window.removeEventListener("pointermove", handleGlobalPointerMove);
+      window.removeEventListener("pointerleave", handleGlobalPointerLeave);
+    };
   }, []);
 
   function handlePointerMove(event) {
@@ -45,6 +74,9 @@ function App() {
     setPointer({
       x: ((event.clientX - rect.left) / rect.width) * 100,
       y: ((event.clientY - rect.top) / rect.height) * 100,
+      cursorX: event.clientX,
+      cursorY: event.clientY,
+      cursorVisible: true,
     });
   }
 
@@ -52,6 +84,14 @@ function App() {
 
   return (
     <main className={loaded ? "page is-loaded" : "page"}>
+      <span
+        className={`site-cursor ${pointer.cursorVisible ? "is-visible" : ""}`}
+        aria-hidden="true"
+        style={{
+          "--cursor-x": `${pointer.cursorX}px`,
+          "--cursor-y": `${pointer.cursorY}px`,
+        }}
+      />
       <div className="ink-splash" aria-hidden="true">
         <p className="splash-roles">
           WEB DEVELOPER <b>/</b> CRITICAL THINKING <b>/</b> ENTHUSIAST
@@ -60,7 +100,6 @@ function App() {
           <span>SUJAL</span>
           <span>TULADHAR</span>
         </div>
-        <span className="splash-dot" />
       </div>
       <nav className="nav shell" aria-label="Main navigation">
         <button
@@ -103,13 +142,21 @@ function App() {
         className="reference-hero shell"
         id="top"
         onPointerMove={handlePointerMove}
+        onPointerEnter={() => setHeroHovered(true)}
+        onPointerLeave={() => setHeroHovered(false)}
         style={{
           "--pointer-x": `${pointer.x}%`,
           "--pointer-y": `${pointer.y}%`,
         }}
       >
-        <div className="spotlight" aria-hidden="true" />
-        <div className="giant-name" aria-label="Sujal Tuladhar">
+        <div
+          className={`spotlight ${heroHovered ? "is-visible" : ""}`}
+          aria-hidden="true"
+        />
+        <div
+          className="giant-name"
+          aria-label="Sujal Tuladhar"
+        >
           <span className="giant-first">SUJAL</span>
           <span className="giant-last">TULADHAR</span>
         </div>

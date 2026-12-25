@@ -5,6 +5,11 @@ main {
   min-height: 100vh;
   opacity: 1;
   background: #f4f1eb;
+  cursor: none;
+}
+.page a,
+.page button {
+  cursor: none;
 }
 .page.is-loaded {
   opacity: 1;
@@ -56,17 +61,6 @@ main {
 }
 .splash-name span:last-child {
   color: #f5f3ef;
-}
-.splash-dot {
-  position: absolute;
-  top: 50%;
-  right: 4.5%;
-  width: 17px;
-  height: 17px;
-  border: 3px solid #f5f3ef;
-  border-radius: 50%;
-  background: #b8323c;
-  transform: translateY(-50%);
 }
 @keyframes splash-name-in {
   from {
@@ -194,20 +188,39 @@ a:hover .arrow {
   min-height: 675px;
   position: relative;
   isolation: isolate;
+  cursor: none;
 }
 .spotlight {
   position: absolute;
-  inset: 0;
+  z-index: 8;
+  top: var(--pointer-y);
+  left: var(--pointer-x);
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(
-    circle 170px at var(--pointer-x) var(--pointer-y),
-    rgba(255, 72, 47, 0.12),
-    transparent 72%
-  );
-  transition: opacity 0.4s ease;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.25s ease;
 }
-.reference-hero:hover .spotlight {
+.spotlight.is-visible {
+  opacity: 1;
+}
+.site-cursor {
+  position: fixed;
+  z-index: 30;
+  top: var(--cursor-y);
+  left: var(--cursor-x);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #b8323c;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.15s ease;
+}
+.site-cursor.is-visible {
   opacity: 1;
 }
 .giant-name {
@@ -934,6 +947,18 @@ h3 {
   .portrait-layer img {
     height: 440px;
     width: 125%;
+  }
+  .reference-hero {
+    cursor: auto;
+  }
+  .page,
+  .page a,
+  .page button {
+    cursor: auto;
+  }
+  .site-cursor,
+  .spotlight {
+    display: none;
   }
 }
 /* Project typography overrides */
