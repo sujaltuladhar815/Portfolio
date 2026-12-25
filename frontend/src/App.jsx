@@ -1,22 +1,77 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-const focusItems = [
+const skillGroups = [
+  ["Frontend", ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS"]],
   [
-    "01",
-    "Web development",
-    "Responsive interfaces with a sharp eye for structure, detail, and the people using them.",
+    "Backend",
+    ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose", "MySQL", "PHP", "Java"],
   ],
   [
-    "02",
-    "QA automation",
-    "Thoughtful tests that help teams ship with confidence and catch the edge cases early.",
+    "DevOps & tools",
+    ["Docker", "Docker Compose", "Kubernetes", "Jenkins", "Git", "GitHub Actions", "Linux"],
   ],
-  [
-    "03",
-    "Product thinking",
-    "A balanced approach that connects technical decisions to real user needs.",
-  ],
+  ["QA & automation", ["Manual Testing", "Playwright", "API Testing", "JavaScript Automation", "Test Case Design"]],
+];
+
+const projects = [
+  {
+    number: "01",
+    title: "Aawas",
+    type: "Rental & tenancy management",
+    description:
+      "A MERN stack platform for making rental and tenancy management simpler, clearer, and more reliable.",
+    stack: "MongoDB / Express / React / Node",
+    link: "https://github.com/sujaltuladhar815/Aawas",
+  },
+  {
+    number: "02",
+    title: "Parkify",
+    type: "Parking management system",
+    description:
+      "A practical parking management experience built to organize spaces, availability, and everyday operations.",
+    stack: "Web application",
+    link: "https://github.com/sujaltuladhar815/Parkify",
+  },
+  {
+    number: "03",
+    title: "Lifeline",
+    type: "Blood management system",
+    description:
+      "A focused system for connecting blood availability with the people and moments that need it most.",
+    stack: "Web application",
+    link: "https://github.com/sujaltuladhar815/Lifeline",
+  },
+  {
+    number: "04",
+    title: "QA automation",
+    type: "Playwright testing",
+    description:
+      "An ongoing automation practice exploring Playwright, API testing, and reliable test cases through Reddit.",
+    stack: "Playwright / JavaScript",
+    link: null,
+  },
+];
+
+const education = [
+  {
+    icon: "🎓",
+    title: "Bachelor in Computer Application (BCA)",
+    institution: "Tribhuvan University - National College of Computer Studies",
+    location: "Kathmandu, Nepal",
+    period: "2023 — Ongoing",
+    level: "6th Semester",
+    status: "Ongoing",
+  },
+  {
+    icon: "▦",
+    title: "10+2 in Management",
+    institution: "National College of Computer Studies (NCCS)",
+    location: "Kathmandu, Nepal",
+    period: "2021 — 2023",
+    level: "Higher Secondary",
+    status: "Completed",
+  },
 ];
 
 function Arrow() {
@@ -31,6 +86,7 @@ function App() {
   const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
   const [heroHovered, setHeroHovered] = useState(false);
   const [pointer, setPointer] = useState({
     x: 50,
@@ -83,7 +139,10 @@ function App() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main className={loaded ? "page is-loaded" : "page"}>
+    <main
+      className={loaded ? "page is-loaded" : "page"}
+      data-theme={darkMode ? "dark" : "light"}
+    >
       <span
         className={`site-cursor ${pointer.cursorVisible ? "is-visible" : ""}`}
         aria-hidden="true"
@@ -101,7 +160,10 @@ function App() {
           <span>TULADHAR</span>
         </div>
       </div>
-      <nav className="nav shell" aria-label="Main navigation">
+      <nav
+        className={`nav shell ${loaded ? "is-visible" : ""}`}
+        aria-label="Main navigation"
+      >
         <button
           className="menu-toggle"
           type="button"
@@ -125,15 +187,25 @@ function App() {
           <a className="center-mark" href="#top" onClick={closeMenu}>
             SUJAL
           </a>
-          <a href="#focus" onClick={closeMenu}>
-            Focus
+          <a href="#skills" onClick={closeMenu}>
+            Skills
           </a>
-          <a href="#contact" onClick={closeMenu}>
+          <a href="#projects" onClick={closeMenu}>
             Projects
           </a>
-          <a className="nav-cta" href="mailto:sujal@example.com">
-            Contact <Arrow />
-          </a>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={() => setDarkMode((enabled) => !enabled)}
+            aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
+            title={`Switch to ${darkMode ? "light" : "dark"} theme`}
+          >
+            <span className={`theme-switch ${darkMode ? "is-dark" : ""}`} aria-hidden="true">
+              <span className="theme-switch-thumb" />
+              <img src="/light-mode.png" alt="" />
+              <img src="/dark-mode.png" alt="" />
+            </span>
+          </button>
         </div>
       </nav>
 
@@ -228,7 +300,6 @@ function App() {
             </span>
           </button>
           <div className="book-meta">
-            <b>{cardOpen ? "Open folio" : "Selected work"}</b>
             <span>
               Web / Focus / Craft <i>&#8599;</i>
             </span>
@@ -263,59 +334,166 @@ function App() {
         <div className="section-kicker">01 / About me</div>
         <div className="about-grid">
           <h2>
-            Curious mind.
+            Practical ideas.
             <br />
-            <span>Reliable craft.</span>
+            <span>Reliable software.</span>
           </h2>
           <div className="about-body">
             <p>
-              I&#8217;m currently studying Bachelor of Computer Applications,
-              turning curiosity into practical skills across the product journey
-              &#8212; from the first interface to the last automated check.
+              I’m Sujal Tuladhar, a web developer from Kathmandu, Nepal and a
+              BCA student at NCCS. I enjoy turning real-world problems into
+              practical web applications and thoughtful digital experiences.
             </p>
             <p>
-              I care about clean frontends, clear user experiences, and software
-              that feels dependable.
+              My work moves from backend development and REST APIs to polished
+              frontends, QA automation with Playwright, and DevOps practices
+              such as containerization, CI/CD, and deployment.
             </p>
-            <a className="text-link" href="#contact">
-              More about my journey <span aria-hidden="true">&#8594;</span>
+            <a className="text-link" href="#projects">
+              Explore my projects <span aria-hidden="true">&#8594;</span>
             </a>
           </div>
         </div>
+        <div className="about-facts">
+          <div>
+            <span>Based in</span>
+            <strong>Kathmandu, Nepal</strong>
+          </div>
+          <div>
+            <span>Studying</span>
+            <strong>Bachelor of Computer Applications</strong>
+          </div>
+          <div>
+            <span>Currently exploring</span>
+            <strong>Playwright · DevOps · CI/CD</strong>
+          </div>
+        </div>
       </section>
-      <section className="focus shell" id="focus">
+
+      <section className="education shell" id="education">
         <div className="section-heading">
-          <div className="section-kicker">02 / What I do</div>
+          <div className="section-kicker">02 / Education</div>
           <h2>
-            Where curiosity
+            Learning by
             <br />
-            <span>meets execution.</span>
+            <span>building.</span>
           </h2>
         </div>
-        <div className="focus-list">
-          {focusItems.map(([number, title, description]) => (
-            <article className="focus-item" key={title}>
-              <span className="focus-number">{number}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <span className="focus-arrow" aria-hidden="true">
-                &#8599;
+        <div className="education-list">
+          {education.map((item) => (
+            <article className="education-item" key={item.title}>
+              <span className="focus-number">{item.period}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>
+                  {item.institution} · {item.location} · {item.level}
+                </p>
+              </div>
+              <span className={`education-status ${item.status.toLowerCase()}`}>
+                {item.status}
               </span>
             </article>
           ))}
         </div>
       </section>
+
+      <section className="skills shell" id="skills">
+        <div className="section-heading">
+          <div className="section-kicker">03 / Technical skills</div>
+          <h2>
+            A stack for
+            <br />
+            <span>the whole journey.</span>
+          </h2>
+        </div>
+        <div className="skill-groups">
+          {skillGroups.map(([group, skills]) => (
+            <div className="skill-group" key={group}>
+              <h3>{group}</h3>
+              <div className="skill-tags">
+                {skills.map((skill) => (
+                  <span key={skill}>{skill}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="projects shell" id="projects">
+        <div className="section-heading">
+          <div className="section-kicker">04 / Selected projects</div>
+          <h2>
+            Work with a
+            <br />
+            <span>reason to exist.</span>
+          </h2>
+        </div>
+        <div className="project-grid">
+          {projects.map((project) => (
+            <article className="project-card" key={project.title}>
+              <div className="project-visual">
+                <span>{project.number}</span>
+                <strong>{project.title}</strong>
+                <i aria-hidden="true">&#8599;</i>
+              </div>
+              <div className="project-content">
+                <p className="project-type">{project.type}</p>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="project-footer">
+                  <small>{project.stack}</small>
+                  {project.link ? (
+                    <a href={project.link} target="_blank" rel="noreferrer">
+                      View code <Arrow />
+                    </a>
+                  ) : (
+                    <span className="project-status">In progress</span>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="certification shell" id="certification">
+        <div className="section-kicker">05 / Certification</div>
+        <div className="certification-row">
+          <h2>
+            DevOps
+            <br />
+            <span>Training</span>
+          </h2>
+          <div>
+            <p>Issued by CodeIT</p>
+            <p>
+              A foundation in modern deployment workflows, containerization,
+              and the habits that help software move from local to reliable.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="contact shell" id="contact">
-        <div className="section-kicker">03 / Start a conversation</div>
+        <div className="section-kicker">06 / Start a conversation</div>
         <div className="contact-row">
           <h2>
             Have a good
             <br />
             <em>challenge?</em>
           </h2>
-          <a className="contact-link" href="mailto:sujal@example.com">
-            sujal@example.com <Arrow />
-          </a>
+          <div className="contact-details">
+            <p>Open to internships, collaborations, and meaningful products.</p>
+            <a className="contact-link" href="mailto:sujaltuladhar815@gmail.com">
+              sujaltuladhar815@gmail.com <Arrow />
+            </a>
+            <div className="contact-links">
+              <a href="tel:+9779823717048">+977 9823717048</a>
+              <a href="https://github.com/sujaltuladhar815" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/sujal-tuladhar-b549a5426/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+          </div>
         </div>
       </section>
       <footer className="footer shell">
