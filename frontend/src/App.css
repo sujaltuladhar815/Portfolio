@@ -99,7 +99,7 @@ main {
   margin: 0 auto;
 }
 .nav {
-  height: 108px;
+  height: 88px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -204,7 +204,7 @@ a:hover .arrow {
   min-height: 675px;
   position: relative;
   isolation: isolate;
-  margin-top: 108px;
+  margin-top: 88px;
   cursor: none;
 }
 .spotlight {
@@ -545,10 +545,14 @@ a:hover .arrow {
   color: #9a948a;
 }
 .marquee {
+  display: block;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
   padding: 17px 0;
   background: #ff482f;
   color: #f4f1eb;
-  overflow: hidden;
+  overflow: clip;
 }
 .marquee-track {
   display: flex;
@@ -560,10 +564,15 @@ a:hover .arrow {
   animation-play-state: paused;
 }
 .marquee-set {
+  --marquee-gap: 54px;
   display: flex;
   align-items: center;
-  gap: 42px;
-  padding-right: 42px;
+  flex: 0 0 auto;
+  gap: var(--marquee-gap);
+  padding: 0;
+  width: max-content;
+  margin-right: var(--marquee-gap);
+  justify-content: flex-start;
 }
 .marquee-skill {
   display: inline-flex;
@@ -774,7 +783,9 @@ h3 {
   border: 1px solid #d6d1c7;
   border-radius: 18px;
   background: #ffffff;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 .education-item:hover {
   border-color: #b8323c;
@@ -890,7 +901,9 @@ h3 {
   overflow: hidden;
   border: 1px solid #d6d1c7;
   background: #f8f6f2;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
 }
 .project-card:hover {
   border-color: #b8323c;
@@ -1088,7 +1101,7 @@ h3 {
     width: min(100% - 38px, 520px);
   }
   .nav {
-    height: 74px;
+    height: 44px;
   }
   .menu-toggle {
     display: block;
@@ -1102,7 +1115,7 @@ h3 {
     display: none;
     position: absolute;
     z-index: 10;
-    top: 74px;
+    top: 44px;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -1129,7 +1142,7 @@ h3 {
   }
   .reference-hero {
     min-height: 850px;
-    margin-top: 74px;
+    margin-top: 44px;
   }
   .giant-name {
     top: 48px;
@@ -1653,7 +1666,9 @@ h2 span,
   letter-spacing: 0.08em;
   text-transform: uppercase;
   isolation: isolate;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 .theme-toggle::after {
   position: absolute;
@@ -1737,7 +1752,9 @@ h2 span,
     clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y));
   }
   to {
-    clip-path: circle(var(--theme-reveal-radius) at var(--theme-origin-x) var(--theme-origin-y));
+    clip-path: circle(
+      var(--theme-reveal-radius) at var(--theme-origin-x) var(--theme-origin-y)
+    );
   }
 }
 
@@ -1873,7 +1890,8 @@ h2 span,
   height: 8px;
   border-radius: 50%;
   background: var(--color-available);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-available) 18%, transparent);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--color-available) 18%, transparent);
 }
 .footer-socials {
   display: flex;
@@ -1889,8 +1907,13 @@ h2 span,
   border-radius: 12px;
   background: var(--color-background);
   color: var(--color-primary);
-  font: 600 13px "JetBrains Mono", monospace;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  font:
+    600 13px "JetBrains Mono",
+    monospace;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 .footer-socials a {
   width: 54px;
@@ -1930,7 +1953,9 @@ h2 span,
   gap: 12px;
   margin: 0 0 10px;
   color: var(--color-primary);
-  font: 700 12px "JetBrains Mono", monospace;
+  font:
+    700 12px "JetBrains Mono",
+    monospace;
   letter-spacing: 0.17em;
   text-transform: uppercase;
 }
@@ -1961,7 +1986,9 @@ h2 span,
 }
 .footer-contact small {
   color: var(--color-muted);
-  font: 10px "JetBrains Mono", monospace;
+  font:
+    10px "JetBrains Mono",
+    monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1981,7 +2008,9 @@ h2 span,
   padding-top: 22px;
   padding-bottom: 28px;
   color: var(--color-muted);
-  font: 10px "JetBrains Mono", monospace;
+  font:
+    10px "JetBrains Mono",
+    monospace;
   letter-spacing: 0.04em;
 }
 .footer-bottom a {
