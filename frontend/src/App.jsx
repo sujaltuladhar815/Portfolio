@@ -1,5 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import {
+  SiCss,
+  SiDocker,
+  SiGit,
+  SiGithubactions,
+  SiHtml5,
+  SiJavascript,
+  SiKubernetes,
+  SiMongodb,
+  SiNodedotjs,
+  SiTestinglibrary,
+  SiReact,
+} from "react-icons/si";
 import "./App.css";
 
 const skillGroups = [
@@ -13,6 +26,20 @@ const skillGroups = [
     ["Docker", "Docker Compose", "Kubernetes", "Jenkins", "Git", "GitHub Actions", "Linux"],
   ],
   ["QA & automation", ["Manual Testing", "Playwright", "API Testing", "JavaScript Automation", "Test Case Design"]],
+];
+
+const marqueeSkills = [
+  ["HTML5", SiHtml5],
+  ["CSS3", SiCss],
+  ["JavaScript", SiJavascript],
+  ["React", SiReact],
+  ["Node.js", SiNodedotjs],
+  ["MongoDB", SiMongodb],
+  ["Docker", SiDocker],
+  ["Kubernetes", SiKubernetes],
+  ["Git", SiGit],
+  ["GitHub Actions", SiGithubactions],
+  ["Playwright / QA", SiTestinglibrary],
 ];
 
 const projects = [
@@ -80,6 +107,19 @@ function Arrow() {
     <span className="arrow" aria-hidden="true">
       &#8599;
     </span>
+  );
+}
+
+function MarqueeSkills({ hidden = false }) {
+  return (
+    <div className="marquee-set" aria-hidden={hidden}>
+      {marqueeSkills.map(([label, Icon]) => (
+        <span className="marquee-skill" key={label}>
+          <Icon aria-hidden="true" />
+          {label}
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -361,11 +401,10 @@ function App() {
         {/* <div className="hero-index">01 <span>/ 03</span></div> */}
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div>
-          WEB DEVELOPMENT <span>&#10033;</span> QA AUTOMATION{" "}
-          <span>&#10033;</span> CREATIVE PROBLEM SOLVING <span>&#10033;</span>{" "}
-          WEB DEVELOPMENT <span>&#10033;</span>
+      <div className="marquee" aria-label="Portfolio skills">
+        <div className="marquee-track">
+          <MarqueeSkills />
+          <MarqueeSkills hidden />
         </div>
       </div>
       <section className="about shell" id="about">

@@ -545,22 +545,51 @@ a:hover .arrow {
   color: #9a948a;
 }
 .marquee {
-  padding: 14px 0 13px;
+  padding: 17px 0;
   background: #ff482f;
   color: #f4f1eb;
-  font:
-    12px "DM Mono",
-    monospace;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
   overflow: hidden;
 }
-.marquee div {
-  text-align: center;
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
 }
-.marquee span {
-  margin: 0 22px;
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-set {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  padding-right: 42px;
+}
+.marquee-skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #f4f1eb;
+  font-size: var(--type-body-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.marquee-skill svg {
+  width: 22px;
+  height: 22px;
   color: #ffc1b6;
+  flex: 0 0 auto;
+}
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }
 .about,
 .focus,
@@ -1863,6 +1892,15 @@ h2 span,
   font: 600 13px "JetBrains Mono", monospace;
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
+.footer-socials a {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+}
+.footer-socials a svg {
+  width: 25px;
+  height: 25px;
+}
 .footer-socials a:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
@@ -2001,5 +2039,132 @@ h2 span,
 /* One type family across every interface element */
 .page,
 .page * {
-  font-family: "Space Grotesk", sans-serif !important;
+  font-family: var(--font-family-sans) !important;
+}
+
+/* Centralized semantic typography mapping */
+.page h1,
+.page h2,
+.page h3,
+.page h4 {
+  line-height: var(--leading-heading);
+  font-weight: var(--weight-medium);
+}
+.page h1 {
+  font-size: var(--type-h1);
+}
+.page h2 {
+  font-size: var(--type-h2);
+}
+.page h3 {
+  font-size: var(--type-h3);
+}
+.page h4 {
+  font-size: var(--type-h4);
+}
+.page p,
+.page li,
+.page input,
+.page textarea,
+.page button {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+.page .giant-name {
+  font-size: clamp(4.5rem, 16vw, 13.75rem);
+  line-height: 0.82;
+  font-weight: var(--weight-bold);
+}
+.page .splash-name {
+  font-size: clamp(5rem, 13vw, 11.875rem);
+  line-height: 0.78;
+  font-weight: var(--weight-bold);
+}
+.page .reference-intro h1 {
+  font-size: var(--type-h3);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-medium);
+}
+.page .nav-links,
+.page .wordmark {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+.page .wordmark-mark,
+.page .splash-roles,
+.page .project-visual span,
+.page .project-visual i,
+.page .education-institution,
+.page .skill-tags,
+.page .arrow {
+  font-size: var(--type-caption);
+  line-height: var(--leading-body);
+}
+.page .footer-brand-head strong {
+  font-size: var(--type-h4);
+  line-height: var(--leading-heading);
+  font-weight: var(--weight-semibold);
+}
+.page .intro-copy,
+.page .about-body,
+.page .certification-row > div,
+.page .footer-brand p {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+.page .letter-card p {
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-body);
+}
+.page .contact-link {
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-medium);
+}
+.page .book-cover strong,
+.page .book-page strong,
+.page .project-visual strong {
+  font-size: var(--type-h4);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-medium);
+}
+.page .book-meta,
+.page .focus-item p,
+.page .education-item p,
+.page .project-content > p:not(.project-type),
+.page .contact-details > p,
+.page .footer-column > a,
+.page .footer-column > span {
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+}
+.page .section-kicker,
+.page .roles,
+.page .focus-number,
+.page .project-type,
+.page .project-status,
+.page .education-status,
+.page .availability,
+.page .footer-column h3,
+.page .footer-contact small,
+.page .footer-bottom,
+.page .footer-socials a {
+  font-size: var(--type-caption);
+  line-height: var(--leading-body);
+}
+.page .book-cover small,
+.page .book-page small,
+.page .letter-head,
+.page .letter-head span,
+.page .letter-foot,
+.page .hero-index,
+.page .marquee {
+  font-size: var(--type-meta);
+  line-height: var(--leading-body);
+}
+.page .text-link,
+.page .project-footer a,
+.page .contact-links {
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
 }
