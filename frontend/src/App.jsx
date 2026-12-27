@@ -19,13 +19,39 @@ const skillGroups = [
   ["Frontend", ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS"]],
   [
     "Backend",
-    ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose", "MySQL", "PHP", "Java"],
+    [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "MongoDB",
+      "Mongoose",
+      "MySQL",
+      "PHP",
+      "Java",
+    ],
   ],
   [
     "DevOps & tools",
-    ["Docker", "Docker Compose", "Kubernetes", "Jenkins", "Git", "GitHub Actions", "Linux"],
+    [
+      "Docker",
+      "Docker Compose",
+      "Kubernetes",
+      "Jenkins",
+      "Git",
+      "GitHub Actions",
+      "Linux",
+    ],
   ],
-  ["QA & automation", ["Manual Testing", "Playwright", "API Testing", "JavaScript Automation", "Test Case Design"]],
+  [
+    "QA & automation",
+    [
+      "Manual Testing",
+      "Playwright",
+      "API Testing",
+      "JavaScript Automation",
+      "Test Case Design",
+    ],
+  ],
 ];
 
 const marqueeSkills = [
@@ -193,7 +219,9 @@ function App() {
 
   function toggleTheme() {
     const button = themeButtonRef.current;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     if (!button || prefersReducedMotion) {
       setDarkMode((enabled) => !enabled);
@@ -208,13 +236,26 @@ function App() {
       Math.max(originY, window.innerHeight - originY),
     );
 
-    document.documentElement.style.setProperty("--theme-origin-x", `${originX}px`);
-    document.documentElement.style.setProperty("--theme-origin-y", `${originY}px`);
-    document.documentElement.style.setProperty("--theme-reveal-radius", `${radius}px`);
+    document.documentElement.style.setProperty(
+      "--theme-origin-x",
+      `${originX}px`,
+    );
+    document.documentElement.style.setProperty(
+      "--theme-origin-y",
+      `${originY}px`,
+    );
+    document.documentElement.style.setProperty(
+      "--theme-reveal-radius",
+      `${radius}px`,
+    );
     setThemeAnimating(true);
 
-    if (themeAnimationTimer.current) window.clearTimeout(themeAnimationTimer.current);
-    themeAnimationTimer.current = window.setTimeout(() => setThemeAnimating(false), 940);
+    if (themeAnimationTimer.current)
+      window.clearTimeout(themeAnimationTimer.current);
+    themeAnimationTimer.current = window.setTimeout(
+      () => setThemeAnimating(false),
+      940,
+    );
 
     const updateTheme = () => setDarkMode((enabled) => !enabled);
     if (document.startViewTransition) {
@@ -287,7 +328,10 @@ function App() {
             aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
             title={`Switch to ${darkMode ? "light" : "dark"} theme`}
           >
-            <span className={`theme-switch ${darkMode ? "is-dark" : ""}`} aria-hidden="true">
+            <span
+              className={`theme-switch ${darkMode ? "is-dark" : ""}`}
+              aria-hidden="true"
+            >
               <span className="theme-switch-thumb" />
               <img src="/light-mode.png" alt="" />
               <img src="/dark-mode.png" alt="" />
@@ -312,10 +356,7 @@ function App() {
           className={`spotlight ${heroHovered ? "is-visible" : ""}`}
           aria-hidden="true"
         />
-        <div
-          className="giant-name"
-          aria-label="Sujal Tuladhar"
-        >
+        <div className="giant-name" aria-label="Sujal Tuladhar">
           <span className="giant-first">SUJAL</span>
           <span className="giant-last">TULADHAR</span>
         </div>
@@ -364,7 +405,9 @@ function App() {
           <button
             className={`book-card ${bookPage > 0 ? "has-started" : ""}`}
             type="button"
-            onClick={() => setBookPage((page) => (page + 1) % (bookProjects.length + 1))}
+            onClick={() =>
+              setBookPage((page) => (page + 1) % (bookProjects.length + 1))
+            }
             onMouseLeave={() => setBookPage(0)}
             aria-label={`Turn to ${bookPage === bookProjects.length ? "the cover" : `project page ${bookPage + 1}`} of ${bookProjects.length}`}
           >
@@ -384,7 +427,10 @@ function App() {
                 key={project.title}
               >
                 {project.image && (
-                  <img src={project.image} alt={`${project.title} project preview`} />
+                  <img
+                    src={project.image}
+                    alt={`${project.title} project preview`}
+                  />
                 )}
                 <strong>{project.title}</strong>
               </span>
@@ -392,7 +438,10 @@ function App() {
           </button>
           <div className="book-meta">
             <span>
-              {bookPage === 0 ? "Turn the page" : `${bookPage} / ${bookProjects.length} projects`} <i>&#8599;</i>
+              {bookPage === 0
+                ? "Turn the page"
+                : `${bookPage} / ${bookProjects.length} projects`}{" "}
+              <i>&#8599;</i>
             </span>
           </div>
         </div>
@@ -423,12 +472,57 @@ function App() {
       <section className="about shell" id="about">
         <div className="section-kicker">01 / About me</div>
         <div className="about-grid">
-          <h2>
-            Practical ideas.
-            <br />
-            <span>Reliable software.</span>
-          </h2>
+          <div className="about-intro">
+            <h2>
+              Practical ideas.
+              <br />
+              <span>Reliable software.</span>
+            </h2>
+            <div className="about-details">
+              <div className="about-detail">
+                <span className="about-detail-icon" aria-hidden="true">
+                  ✉
+                </span>
+                <div>
+                  <span>Email</span>
+                  <strong>sujaltuladhar815@gmail.com</strong>
+                </div>
+              </div>
+              <div className="about-detail">
+                <span className="about-detail-icon" aria-hidden="true">
+                  ▮▮
+                </span>
+                <div>
+                  <span>Degree</span>
+                  <strong>Bachelor in Computer Applications</strong>
+                </div>
+              </div>
+              <div className="about-detail">
+                <span className="about-detail-icon" aria-hidden="true">
+                  ☎
+                </span>
+                <div>
+                  <span>Phone</span>
+                  <strong>+977 9823717048</strong>
+                </div>
+              </div>
+              <div className="about-detail">
+                <span className="about-detail-icon" aria-hidden="true">
+                  ♥
+                </span>
+                <div>
+                  <span>Interests</span>
+                  <strong>
+                    Web development, APIs, Open Source, UI/UX, CI/CD
+                  </strong>
+                </div>
+              </div>
+            </div>
+          </div>
           <div className="about-body">
+            <span className="about-role">
+              WEB DEVELOPMENT / QA AUTOMATION / DEVOPS
+            </span>
             <p>
               I’m Sujal Tuladhar, a web developer from Kathmandu, Nepal and a
               BCA student at NCCS. I enjoy turning real-world problems into
@@ -526,15 +620,23 @@ function App() {
                 className={`project-visual project-visual-${project.number} ${project.image ? "has-image" : "is-empty"}`}
               >
                 {project.image && (
-                  <img src={project.image} alt={`${project.title} project preview`} />
+                  <img
+                    src={project.image}
+                    alt={`${project.title} project preview`}
+                  />
                 )}
               </div>
               <div className="project-content">
                 <p className="project-type">{project.type}</p>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <div className="project-tags" aria-label={`${project.title} technologies`}>
-                  {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                <div
+                  className="project-tags"
+                  aria-label={`${project.title} technologies`}
+                >
+                  {project.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
                 </div>
                 <div className="project-footer">
                   {project.link ? (
@@ -562,8 +664,8 @@ function App() {
             </h2>
             <p>Issued by CodeIT</p>
             <p>
-              A foundation in modern deployment workflows, containerization,
-              and the habits that help software move from local to reliable.
+              A foundation in modern deployment workflows, containerization, and
+              the habits that help software move from local to reliable.
             </p>
           </div>
           <div>
@@ -579,7 +681,9 @@ function App() {
       <section className="contact shell" id="contact">
         <div className="contact-card">
           <div className="contact-copy">
-            <span className="contact-eyebrow"><i aria-hidden="true" /> LET'S BUILD TOGETHER</span>
+            <span className="contact-eyebrow">
+              <i aria-hidden="true" /> LET'S BUILD TOGETHER
+            </span>
             <h2>
               Have a project in mind?
               <br />
@@ -592,10 +696,16 @@ function App() {
             </p>
           </div>
           <div className="contact-actions">
-            <a className="contact-primary" href="mailto:sujaltuladhar815@gmail.com?subject=Let%27s%20build%20together">
+            <a
+              className="contact-primary"
+              href="mailto:sujaltuladhar815@gmail.com?subject=Let%27s%20build%20together"
+            >
               Start a project <Arrow />
             </a>
-            <a className="contact-email" href="mailto:sujaltuladhar815@gmail.com">
+            <a
+              className="contact-email"
+              href="mailto:sujaltuladhar815@gmail.com"
+            >
               <span aria-hidden="true">&#9993;</span> sujaltuladhar815@gmail.com
             </a>
           </div>
@@ -616,33 +726,57 @@ function App() {
               <i aria-hidden="true" /> Available for opportunities
             </span>
             <div className="footer-socials" aria-label="Social links">
-              <a className="github" href="https://github.com/sujaltuladhar815" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <a
+                className="github"
+                href="https://github.com/sujaltuladhar815"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+              >
                 <FaGithub aria-hidden="true" />
               </a>
-              <a className="linkedin" href="https://www.linkedin.com/in/sujal-tuladhar-b549a5426/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <a
+                className="linkedin"
+                href="https://www.linkedin.com/in/sujal-tuladhar-b549a5426/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
                 <FaLinkedin aria-hidden="true" />
               </a>
-              <a className="whatsapp" href="https://wa.me/9779823717048" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+              <a
+                className="whatsapp"
+                href="https://wa.me/9779823717048"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+              >
                 <FaWhatsapp aria-hidden="true" />
               </a>
             </div>
           </div>
           <nav className="footer-column" aria-label="Footer navigation">
-            <h3>Explore <span /></h3>
+            <h3>
+              Explore <span />
+            </h3>
             <a href="#top">Home</a>
             <a href="#about">About me</a>
             <a href="#projects">Projects</a>
             <a href="#education">Education</a>
           </nav>
           <div className="footer-column">
-            <h3>Focus <span /></h3>
+            <h3>
+              Focus <span />
+            </h3>
             <span>Web development</span>
             <span>QA automation</span>
             <span>REST APIs</span>
             <span>DevOps &amp; CI/CD</span>
           </div>
           <div className="footer-column footer-contact">
-            <h3>Get in touch <span /></h3>
+            <h3>
+              Get in touch <span />
+            </h3>
             <a href="mailto:sujaltuladhar815@gmail.com">
               <small>Email</small>
               sujaltuladhar815@gmail.com
@@ -659,8 +793,10 @@ function App() {
         </div>
         <div className="footer-bottom shell">
           <span>&copy; 2026 Sujal Tuladhar. All rights reserved.</span>
-          <span>Made with intent in Nepal</span>
-          <a href="#top" aria-label="Back to top">&#8593;</a>
+          {/* <span>Made with intent in Nepal</span> */}
+          <a href="#top" aria-label="Back to top">
+            &#8593;
+          </a>
         </div>
       </footer>
     </main>
