@@ -51,6 +51,7 @@ const projects = [
       "A MERN stack platform for making rental and tenancy management simpler, clearer, and more reliable.",
     stack: "MongoDB / Express / React / Node",
     tags: ["MongoDB", "Express", "React", "Node.js"],
+    image: "/projects/aawas-hero.jpg",
     link: "https://github.com/sujaltuladhar815/Aawas",
   },
   {
@@ -58,9 +59,10 @@ const projects = [
     title: "Parkify",
     type: "Parking management system",
     description:
-      "A practical parking management experience built to organize spaces, availability, and everyday operations.",
-    stack: "Web application",
-    tags: ["React", "Node.js", "MongoDB"],
+      "A practical parking management system built with PHP to organize spaces, availability, and everyday operations.",
+    stack: "PHP / MySQL / HTML / CSS / JavaScript",
+    tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    image: "/projects/parkify-hero.jpg",
     link: "https://github.com/sujaltuladhar815/Parkify",
   },
   {
@@ -68,9 +70,10 @@ const projects = [
     title: "Lifeline",
     type: "Blood management system",
     description:
-      "A focused system for connecting blood availability with the people and moments that need it most.",
-    stack: "Web application",
-    tags: ["React", "Node.js", "MongoDB"],
+      "A focused blood management system built with PHP, connecting blood availability with the people and moments that need it most.",
+    stack: "PHP / MySQL / HTML / CSS / JavaScript",
+    tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    image: "/projects/lifeline-banner.jpg",
     link: "https://github.com/sujaltuladhar815/Lifeline",
   },
   {
@@ -84,6 +87,8 @@ const projects = [
     link: null,
   },
 ];
+
+const bookProjects = projects.filter((project) => project.image);
 
 const education = [
   {
@@ -130,7 +135,7 @@ function MarqueeSkills({ hidden = false }) {
 function App() {
   const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [cardOpen, setCardOpen] = useState(false);
+  const [bookPage, setBookPage] = useState(0);
   const [darkMode, setDarkMode] = useState(false);
   const [themeAnimating, setThemeAnimating] = useState(false);
   const [heroHovered, setHeroHovered] = useState(false);
@@ -357,10 +362,11 @@ function App() {
         </div>
         <div className="book-slot">
           <button
-            className={`book-card ${cardOpen ? "is-open" : ""}`}
+            className={`book-card ${bookPage > 0 ? "has-started" : ""}`}
             type="button"
-            onClick={() => setCardOpen((open) => !open)}
-            aria-expanded={cardOpen}
+            onClick={() => setBookPage((page) => (page + 1) % (bookProjects.length + 1))}
+            onMouseLeave={() => setBookPage(0)}
+            aria-label={`Turn to ${bookPage === bookProjects.length ? "the cover" : `project page ${bookPage + 1}`} of ${bookProjects.length}`}
           >
             <span className="book-cover">
               <strong>
@@ -372,18 +378,21 @@ function App() {
               </strong>
               <small>SUJAL TULADHAR</small>
             </span>
-            <span className="book-page">
-              <small>WORK / FOCUS / CRAFT</small>
-              <strong>
-                Web interfaces
-                <br />
-                that feel <em>clear.</em>
-              </strong>
-            </span>
+            {bookProjects.map((project, index) => (
+              <span
+                className={`book-project-page ${index < bookPage - 1 ? "is-turned" : ""} ${index === bookPage - 1 ? "is-current" : ""}`}
+                key={project.title}
+              >
+                {project.image && (
+                  <img src={project.image} alt={`${project.title} project preview`} />
+                )}
+                <strong>{project.title}</strong>
+              </span>
+            ))}
           </button>
           <div className="book-meta">
             <span>
-              Web / Focus / Craft <i>&#8599;</i>
+              {bookPage === 0 ? "Turn the page" : `${bookPage} / ${bookProjects.length} projects`} <i>&#8599;</i>
             </span>
           </div>
         </div>
@@ -513,10 +522,12 @@ function App() {
         <div className="project-grid">
           {projects.map((project) => (
             <article className="project-card" key={project.title}>
-              <div className={`project-visual project-visual-${project.number}`}>
-                <span>{project.number}</span>
-                <strong>{project.title}</strong>
-                <i aria-hidden="true">&#8599;</i>
+              <div
+                className={`project-visual project-visual-${project.number} ${project.image ? "has-image" : "is-empty"}`}
+              >
+                {project.image && (
+                  <img src={project.image} alt={`${project.title} project preview`} />
+                )}
               </div>
               <div className="project-content">
                 <p className="project-type">{project.type}</p>
@@ -543,17 +554,24 @@ function App() {
       <section className="certification shell" id="certification">
         <div className="section-kicker">05 / Certification</div>
         <div className="certification-row">
-          <h2>
-            DevOps
-            <br />
-            <span>Training</span>
-          </h2>
-          <div>
+          <div className="certification-copy">
+            <h2>
+              DevOps
+              <br />
+              <span>Training</span>
+            </h2>
             <p>Issued by CodeIT</p>
             <p>
               A foundation in modern deployment workflows, containerization,
               and the habits that help software move from local to reliable.
             </p>
+          </div>
+          <div>
+            <img
+              className="certification-image"
+              src="/certifications/devops-training.png"
+              alt="DevOps training certificate"
+            />
           </div>
         </div>
       </section>
