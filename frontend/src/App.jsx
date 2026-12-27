@@ -50,6 +50,7 @@ const projects = [
     description:
       "A MERN stack platform for making rental and tenancy management simpler, clearer, and more reliable.",
     stack: "MongoDB / Express / React / Node",
+    tags: ["MongoDB", "Express", "React", "Node.js"],
     link: "https://github.com/sujaltuladhar815/Aawas",
   },
   {
@@ -59,6 +60,7 @@ const projects = [
     description:
       "A practical parking management experience built to organize spaces, availability, and everyday operations.",
     stack: "Web application",
+    tags: ["React", "Node.js", "MongoDB"],
     link: "https://github.com/sujaltuladhar815/Parkify",
   },
   {
@@ -68,6 +70,7 @@ const projects = [
     description:
       "A focused system for connecting blood availability with the people and moments that need it most.",
     stack: "Web application",
+    tags: ["React", "Node.js", "MongoDB"],
     link: "https://github.com/sujaltuladhar815/Lifeline",
   },
   {
@@ -77,6 +80,7 @@ const projects = [
     description:
       "An ongoing automation practice exploring Playwright, API testing, and reliable test cases through Reddit.",
     stack: "Playwright / JavaScript",
+    tags: ["Playwright", "JavaScript", "API testing"],
     link: null,
   },
 ];
@@ -509,7 +513,7 @@ function App() {
         <div className="project-grid">
           {projects.map((project) => (
             <article className="project-card" key={project.title}>
-              <div className="project-visual">
+              <div className={`project-visual project-visual-${project.number}`}>
                 <span>{project.number}</span>
                 <strong>{project.title}</strong>
                 <i aria-hidden="true">&#8599;</i>
@@ -518,11 +522,13 @@ function App() {
                 <p className="project-type">{project.type}</p>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+                <div className="project-tags" aria-label={`${project.title} technologies`}>
+                  {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
                 <div className="project-footer">
-                  <small>{project.stack}</small>
                   {project.link ? (
                     <a href={project.link} target="_blank" rel="noreferrer">
-                      View code <Arrow />
+                      View project <Arrow />
                     </a>
                   ) : (
                     <span className="project-status">In progress</span>
