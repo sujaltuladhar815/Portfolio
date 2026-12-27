@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import "./App.css";
 
 const skillGroups = [
@@ -548,9 +549,15 @@ function App() {
               <i aria-hidden="true" /> Available for opportunities
             </span>
             <div className="footer-socials" aria-label="Social links">
-              <a href="https://github.com/sujaltuladhar815" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
-              <a href="https://www.linkedin.com/in/sujal-tuladhar-b549a5426/" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a>
+              <a className="github" href="https://github.com/sujaltuladhar815" target="_blank" rel="noreferrer" aria-label="GitHub">
+                <FaGithub aria-hidden="true" />
+              </a>
+              <a className="linkedin" href="https://www.linkedin.com/in/sujal-tuladhar-b549a5426/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <FaLinkedin aria-hidden="true" />
+              </a>
+              <a className="whatsapp" href="https://wa.me/9779823717048" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                <FaWhatsapp aria-hidden="true" />
+              </a>
             </div>
           </div>
           <nav className="footer-column" aria-label="Footer navigation">

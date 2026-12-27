@@ -1868,6 +1868,18 @@ h2 span,
   color: var(--color-accent);
   transform: translateY(-2px);
 }
+.footer-socials a.github:hover {
+  border-color: #181717;
+  color: #181717;
+}
+.footer-socials a.linkedin:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+.footer-socials a.whatsapp:hover {
+  border-color: #25d366;
+  color: #25d366;
+}
 .footer-column {
   display: flex;
   flex-direction: column;
