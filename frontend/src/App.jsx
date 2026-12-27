@@ -533,10 +533,61 @@ function App() {
           </div>
         </div>
       </section>
-      <footer className="footer shell">
-        <span>&copy; 2026 Sujal Tuladhar</span>
-        <span>Made with intent in Nepal</span>
-        <a href="#top">Back to top &#8593;</a>
+      <footer className="site-footer">
+        <div className="footer-grid shell">
+          <div className="footer-brand">
+            <div className="footer-brand-head">
+              <img src="/profile.png" alt="Sujal Tuladhar" />
+              <strong>SUJAL TULADHAR</strong>
+            </div>
+            <p>
+              Building clear, reliable web experiences from Kathmandu, Nepal.
+              Open to internships, collaborations, and meaningful products.
+            </p>
+            <span className="availability">
+              <i aria-hidden="true" /> Available for opportunities
+            </span>
+            <div className="footer-socials" aria-label="Social links">
+              <a href="https://github.com/sujaltuladhar815" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+              <a href="https://www.linkedin.com/in/sujal-tuladhar-b549a5426/" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a>
+            </div>
+          </div>
+          <nav className="footer-column" aria-label="Footer navigation">
+            <h3>Explore <span /></h3>
+            <a href="#top">Home</a>
+            <a href="#about">About me</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+          </nav>
+          <div className="footer-column">
+            <h3>Focus <span /></h3>
+            <span>Web development</span>
+            <span>QA automation</span>
+            <span>REST APIs</span>
+            <span>DevOps &amp; CI/CD</span>
+          </div>
+          <div className="footer-column footer-contact">
+            <h3>Get in touch <span /></h3>
+            <a href="mailto:sujaltuladhar815@gmail.com">
+              <small>Email</small>
+              sujaltuladhar815@gmail.com
+            </a>
+            <a href="tel:+9779823717048">
+              <small>Phone</small>
+              +977 9823717048
+            </a>
+            <span>
+              <small>Location</small>
+              Kathmandu, Nepal
+            </span>
+          </div>
+        </div>
+        <div className="footer-bottom shell">
+          <span>&copy; 2026 Sujal Tuladhar. All rights reserved.</span>
+          <span>Made with intent in Nepal</span>
+          <a href="#top" aria-label="Back to top">&#8593;</a>
+        </div>
       </footer>
     </main>
   );

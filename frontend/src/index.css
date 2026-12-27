@@ -1,5 +1,5 @@
 :root {
-  font-family: "Inter", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   color: #252525;
   background: #f5f3ef;
   font-synthesis: none;
@@ -15,7 +15,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  font-family: "Inter", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   color: #252525;
   background: #f5f3ef;
 }
@@ -27,7 +27,7 @@ h4 {
 }
 code,
 pre {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Space Grotesk", sans-serif;
 }
 a {
   color: inherit;
