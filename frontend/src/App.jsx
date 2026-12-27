@@ -553,23 +553,27 @@ function App() {
       </section>
 
       <section className="contact shell" id="contact">
-        <div className="section-kicker">06 / Start a conversation</div>
-        <div className="contact-row">
-          <h2>
-            Have a good
-            <br />
-            <em>challenge?</em>
-          </h2>
-          <div className="contact-details">
-            <p>Open to internships, collaborations, and meaningful products.</p>
-            <a className="contact-link" href="mailto:sujaltuladhar815@gmail.com">
-              sujaltuladhar815@gmail.com <Arrow />
+        <div className="contact-card">
+          <div className="contact-copy">
+            <span className="contact-eyebrow"><i aria-hidden="true" /> LET'S BUILD TOGETHER</span>
+            <h2>
+              Have a project in mind?
+              <br />
+              <span>Let's make it real.</span>
+            </h2>
+            <p>
+              I&apos;m currently available for internships, collaborations, and
+              meaningful products. Tell me about your idea — I usually reply
+              within 24 hours.
+            </p>
+          </div>
+          <div className="contact-actions">
+            <a className="contact-primary" href="mailto:sujaltuladhar815@gmail.com?subject=Let%27s%20build%20together">
+              Start a project <Arrow />
             </a>
-            <div className="contact-links">
-              <a href="tel:+9779823717048">+977 9823717048</a>
-              <a href="https://github.com/sujaltuladhar815" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="https://www.linkedin.com/in/sujal-tuladhar-b549a5426/" target="_blank" rel="noreferrer">LinkedIn</a>
-            </div>
+            <a className="contact-email" href="mailto:sujaltuladhar815@gmail.com">
+              <span aria-hidden="true">&#9993;</span> sujaltuladhar815@gmail.com
+            </a>
           </div>
         </div>
       </section>
