@@ -450,16 +450,17 @@ function App() {
             BUILDER <b>/</b> BREAKER <b>/</b> DREAMER
           </p>
           <h1>
-            Building things
+            Web developer in
             <br />
-            for a more meaningful
+            Nepal, building
             <br />
-            tomorrow.
+            meaningful products.
           </h1>
           <span className="red-rule" />
           <p className="intro-copy">
-            I explore the art of building, the logic of solving, and the
-            possibilities of what comes next.
+            I build React and MERN applications, automate quality with
+            Playwright, and explore reliable DevOps workflows from Kathmandu,
+            Nepal.
           </p>
           <div className="social-links">
             <a
@@ -484,7 +485,11 @@ function App() {
           </div>
         </div>
         <div className="portrait-layer">
-          <img src="/profile.png" alt="Sujal Tuladhar wearing a winter coat" />
+          <img
+            src="/profile.png"
+            alt="Sujal Tuladhar, a web developer from Kathmandu, Nepal"
+            fetchPriority="high"
+          />
         </div>
         <div className="book-slot">
           <button
@@ -515,6 +520,8 @@ function App() {
                   <img
                     src={project.image}
                     alt={`${project.title} project preview`}
+                    loading="lazy"
+                    decoding="async"
                   />
                 )}
                 <strong>{project.title}</strong>
@@ -708,6 +715,8 @@ function App() {
                   <img
                     src={project.image}
                     alt={`${project.title} project preview`}
+                    loading="lazy"
+                    decoding="async"
                   />
                 )}
               </div>
@@ -758,6 +767,8 @@ function App() {
               className="certification-image"
               src="/certifications/devops-training.png"
               alt="DevOps training certificate"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -800,7 +811,12 @@ function App() {
         <div className="footer-grid shell">
           <div className="footer-brand">
             <div className="footer-brand-head">
-              <img src="/profile.png" alt="Sujal Tuladhar" />
+              <img
+                src="/profile.png"
+                alt="Portrait of Sujal Tuladhar"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>SUJAL TULADHAR</strong>
             </div>
             <p>

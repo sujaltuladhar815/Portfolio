@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sujaltuladhar1.com.np/sitemap.xml
