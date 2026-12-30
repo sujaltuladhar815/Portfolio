@@ -116,6 +116,8 @@ const projects = [
 
 const bookProjects = projects.filter((project) => project.image);
 
+const navigationSections = ["top", "about", "skills", "projects"];
+
 const education = [
   {
     icon: "🎓",
@@ -163,6 +165,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookPage, setBookPage] = useState(0);
   const [darkMode, setDarkMode] = useState(false);
+  const [activeSection, setActiveSection] = useState("top");
+  const [navClicking, setNavClicking] = useState(false);
   const [themeAnimating, setThemeAnimating] = useState(false);
   const [heroHovered, setHeroHovered] = useState(false);
   const [pointer, setPointer] = useState({
@@ -175,10 +179,42 @@ function App() {
   const heroRef = useRef(null);
   const themeButtonRef = useRef(null);
   const themeAnimationTimer = useRef(null);
+  const navClickTimer = useRef(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoaded(true), 1900);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (navClickTimer.current) window.clearTimeout(navClickTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const scrollPosition = window.scrollY + window.innerHeight * 0.3;
+      let currentSection = "top";
+
+      navigationSections.forEach((sectionId) => {
+        const section = document.getElementById(sectionId);
+        if (section && section.offsetTop <= scrollPosition) {
+          currentSection = sectionId;
+        }
+      });
+
+      setActiveSection(currentSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -215,7 +251,16 @@ function App() {
     });
   }
 
-  const closeMenu = () => setMenuOpen(false);
+  const handleNavClick = (sectionId) => {
+    setActiveSection(sectionId);
+    setNavClicking(true);
+    setMenuOpen(false);
+
+    if (navClickTimer.current) window.clearTimeout(navClickTimer.current);
+    navClickTimer.current = window.setTimeout(() => {
+      setNavClicking(false);
+    }, 320);
+  };
 
   function toggleTheme() {
     const button = themeButtonRef.current;
@@ -302,22 +347,46 @@ function App() {
         </button>
         <div
           id="nav-links"
-          className={`nav-links ${menuOpen ? "is-open" : ""}`}
+          className={`nav-links ${menuOpen ? "is-open" : ""} ${navClicking ? "is-clicking" : ""}`}
         >
-          <a className="nav-home" href="#top" onClick={closeMenu}>
-            <span />
+          <a
+            className={`nav-home ${activeSection === "top" ? "is-active" : ""}`}
+            href="#top"
+            onClick={() => handleNavClick("top")}
+            aria-current={activeSection === "top" ? "page" : undefined}
+          >
             Home
           </a>
-          <a href="#about" onClick={closeMenu}>
+          <a
+            className={activeSection === "about" ? "is-active" : ""}
+            href="#about"
+            onClick={() => handleNavClick("about")}
+            aria-current={activeSection === "about" ? "page" : undefined}
+          >
             About me
           </a>
-          <a className="center-mark" href="#top" onClick={closeMenu}>
+          <a
+            className={`center-mark ${activeSection === "top" ? "is-active" : ""}`}
+            href="#top"
+            onClick={() => handleNavClick("top")}
+            aria-current={activeSection === "top" ? "page" : undefined}
+          >
             SUJAL
           </a>
-          <a href="#skills" onClick={closeMenu}>
+          <a
+            className={activeSection === "skills" ? "is-active" : ""}
+            href="#skills"
+            onClick={() => handleNavClick("skills")}
+            aria-current={activeSection === "skills" ? "page" : undefined}
+          >
             Skills
           </a>
-          <a href="#projects" onClick={closeMenu}>
+          <a
+            className={activeSection === "projects" ? "is-active" : ""}
+            href="#projects"
+            onClick={() => handleNavClick("projects")}
+            aria-current={activeSection === "projects" ? "page" : undefined}
+          >
             Projects
           </a>
           <button

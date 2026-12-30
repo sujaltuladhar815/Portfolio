@@ -116,6 +116,9 @@ main {
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
+section[id] {
+  scroll-margin-top: 88px;
+}
 .nav.is-visible {
   opacity: 1;
   pointer-events: auto;
@@ -147,6 +150,7 @@ main {
   color: #9a948a;
 }
 .nav-links {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1283,6 +1287,9 @@ h3 {
   }
   .nav {
     height: 44px;
+  }
+  section[id] {
+    scroll-margin-top: 44px;
   }
   .menu-toggle {
     display: block;
@@ -2690,6 +2697,24 @@ h2 span,
 .page .contact-links {
   font-size: var(--type-body-sm);
   line-height: var(--leading-body);
+}
+
+/* Keep the navbar state in sync with the section currently in view. */
+.nav-links > a:not(.center-mark) {
+  color: var(--color-text) !important;
+  transition: color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-links > a:not(.center-mark).is-active {
+  color: var(--color-accent) !important;
+  font-weight: var(--weight-semibold);
+}
+.nav-links.is-clicking > a:not(.center-mark) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-links > a:not(.center-mark) {
+    transition: none;
+  }
 }
 
 @media (max-width: 650px) {
