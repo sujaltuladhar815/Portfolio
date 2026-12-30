@@ -180,6 +180,7 @@ function App() {
   const themeButtonRef = useRef(null);
   const themeAnimationTimer = useRef(null);
   const navClickTimer = useRef(null);
+  const navTargetRef = useRef(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoaded(true), 1900);
@@ -194,6 +195,20 @@ function App() {
 
   useEffect(() => {
     const updateActiveSection = () => {
+      if (navTargetRef.current) {
+        const targetSection = document.getElementById(navTargetRef.current);
+        const navHeight = window.matchMedia("(max-width: 650px)").matches
+          ? 44
+          : 88;
+        const targetScrollPosition = Math.max(
+          0,
+          (targetSection?.offsetTop ?? 0) - navHeight,
+        );
+
+        if (Math.abs(window.scrollY - targetScrollPosition) > 12) return;
+        navTargetRef.current = null;
+      }
+
       const scrollPosition = window.scrollY + window.innerHeight * 0.3;
       let currentSection = "top";
 
@@ -252,6 +267,7 @@ function App() {
   }
 
   const handleNavClick = (sectionId) => {
+    navTargetRef.current = sectionId;
     setActiveSection(sectionId);
     setNavClicking(true);
     setMenuOpen(false);
