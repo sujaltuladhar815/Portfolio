@@ -110,6 +110,7 @@ const projects = [
       "An ongoing automation practice exploring Playwright, API testing, and reliable test cases through Reddit.",
     stack: "Playwright / JavaScript",
     tags: ["Playwright", "JavaScript", "API testing"],
+    image: "/projects/Reddit.png",
     link: null,
   },
 ];
@@ -479,8 +480,12 @@ function App() {
               GitHub
             </a>
             <b>/</b>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer">
-              Instagram
+            <a
+              href="https://wa.me/9779761818513"
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp
             </a>
           </div>
         </div>
@@ -767,6 +772,28 @@ function App() {
               className="certification-image"
               src="/certifications/devops-training.png"
               alt="DevOps training certificate"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <div className="certification-row">
+          <div className="certification-copy">
+            <h2>
+              Graphic
+              <br />
+              <span>Designing</span>
+            </h2>
+            <p>Animax Animation Academy</p>
+            <p>
+              Certificate course in Graphic Designing completed in 2023.
+            </p>
+          </div>
+          <div>
+            <img
+              className="certification-image"
+              src="/certifications/graphicdesigning.png"
+              alt="Graphic Designing certificate from Animax Animation Academy"
               loading="lazy"
               decoding="async"
             />
